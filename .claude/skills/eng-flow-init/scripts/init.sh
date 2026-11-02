@@ -64,7 +64,7 @@ missing=()
 for tool in git python3 uv; do command -v "$tool" >/dev/null 2>&1 || missing+=("$tool"); done
 if [[ -n "$GITHUB" ]]; then command -v gh >/dev/null 2>&1 || missing+=("gh"); fi
 [[ ${#missing[@]} -eq 0 ]] || die "missing required tools: ${missing[*]} (uv: https://docs.astral.sh/uv/, gh: https://cli.github.com/)"
-if [[ -n "$GITHUB" ]]; then gh auth status >/dev/null 2>&1 || die "gh isn't logged in; run 'gh auth login' first"; fi
+if [[ -n "$GITHUB" ]]; then gh auth status --active >/dev/null 2>&1 || die "gh's active account isn't logged in; run 'gh auth status' to see why, or 'gh auth login'"; fi
 echo "  ok: git, python3, uv${GITHUB:+, gh}"
 
 # ---------- preflight: target directory ----------

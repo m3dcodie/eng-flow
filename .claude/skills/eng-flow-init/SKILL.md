@@ -54,9 +54,9 @@ Then, as plain conversation (free text), ask: **what is this project, and who is
 
 Log each: `knowledge_asymmetry open_question <user_confirmed|user_revised> "<name|lang|kind|mode>: <value>"`.
 
-## Step 2 — GitHub and confirmation
+## Step 2 — Confirmation
 
-**GitHub repo?** Ask: no (default), private, or public. `gh repo create` publishes code to an external service, so it's never on by default and never assumed. Log: `risk open_question user_confirmed "github: <none|private|public>"`.
+The scaffold is **local only**. Don't ask about GitHub here; Step 5 offers it once everything is committed locally, so setup never stalls on remote auth.
 
 Show the exact command you're about to run and what it will create (git repo on `main`, `CLAUDE.md`, `README.md`, `.gitignore`, `.editorconfig`, `.claude/settings.json`, `eng-flow/`, `pyproject.toml` with ruff/pytest/pyright config, `tests/`, `.github/workflows/ci.yml`, plus the agent files for `kind=agent`, then an initial commit). Go ahead on the user's OK. With `--guide`, always wait for an explicit yes.
 
@@ -65,7 +65,7 @@ Show the exact command you're about to run and what it will create (git repo on 
 ```bash
 bash "${CLAUDE_PLUGIN_ROOT}/.claude/skills/eng-flow-init/scripts/init.sh" \
   --name <name> --lang python --kind <app|lib|agent> --mode <mvp|prod> \
-  --dir <target> [--force] [--github private|public]
+  --dir <target> [--force]
 ```
 
 It needs network access (`uv add`). Use a long timeout (5 min). If it exits non-zero, show the user the error line and stop. Don't hand-patch the missing steps: the script is the source of truth, and a half-manual scaffold won't re-run cleanly. Common fixes: install `uv` / `gh`, run `gh auth login`, set `git config user.email`.
@@ -82,11 +82,20 @@ Edit only between the marker comments the templates leave, so a re-run or a late
 
 If the user gave no description, leave all three alone and say so in the report. On a re-run, don't rewrite a section that's already filled in unless the user asks.
 
-If Step 3 made the initial commit, commit the tailoring as a second commit (`Tailor CLAUDE.md and README for <name>`). If the repo already had commits, leave the changes for the user to review. If `--github` pushed, push this commit too.
+If Step 3 made the initial commit, commit the tailoring as a second commit (`Tailor CLAUDE.md and README for <name>`). If the repo already had commits, leave the changes for the user to review.
 
 ## Step 5 — Report and hand off
 
-Report: the target path, what was created (from the script's output; don't re-list every file), what checks passed (the script runs ruff, pyright and pytest at the end), the commits made, and the GitHub URL if one was created. For `kind=agent`, note that running it calls the Claude API and needs `ANTHROPIC_API_KEY` (copy `.env.example` to `.env`).
+Report: the target path, what was created (from the script's output; don't re-list every file), what checks passed (the script runs ruff, pyright and pytest at the end), and the commits made. For `kind=agent`, note that running it calls the Claude API and needs `ANTHROPIC_API_KEY` (copy `.env.example` to `.env`).
+
+**GitHub (optional, last).** Check, don't assume:
+
+- `git remote get-url origin` succeeds: a remote is already set. Say nothing about GitHub.
+- `gh` is missing, or `gh auth status --active` fails: don't offer. Add one line to the report: create it later with `gh repo create <name> --private --source . --push`.
+- Otherwise, if `gh repo view <name>` shows a repo with that name already exists, say so and ask whether to connect it as `origin` (`git remote add origin <url> && git push -u origin main`) or leave the project local. Never push into an existing repo without that yes.
+- Otherwise, offer once via `AskUserQuestion`: keep it local (first option, the default), create a private repo, or create a public one. On private/public, run `gh repo create <name> --<private|public> --source . --push` from the target directory and report the URL.
+
+Creating a repo publishes code to an external service, so it's never done by default. Log: `risk open_question <user_confirmed|ai_default> "github: <local only|private|public|connected existing|gh unavailable>"`.
 
 Mention once: the project's `.claude/settings.json` offers the eng-flow plugin to anyone who opens the repo in Claude Code and trusts it. It doesn't change anyone's global settings.
 

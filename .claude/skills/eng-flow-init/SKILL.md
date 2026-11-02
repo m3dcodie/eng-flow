@@ -38,12 +38,17 @@ Check `$ARGUMENTS` for a `--guide` token (strip it either way). With it, every d
 
 ## Step 1 — Questions
 
-Ask in one `AskUserQuestion` call where possible:
+`AskUserQuestion` rejects any question with fewer than 2 options (and the whole call with it), and the user only gets a free-text "Other" when the dialog actually renders. So name and language are **stated**, not asked; only real choices go in the dialog.
 
-1. **Name.** Offer the target directory's basename (lowercased, `_`/spaces to `-`) as the first option. Must match `^[a-z][a-z0-9-]*[a-z0-9]$`.
-2. **Language.** Python (uv). TypeScript is planned but not built: if the user picks it, say so and stop. Don't fake a TS scaffold by hand.
-3. **Kind.** `app` (CLI with an entry point), `lib` (importable package, `py.typed`), `agent` (Claude Agent SDK starter + `.env.example`).
-4. **Default track.** MVP mode or production track. Explain in one line each, from `PROCESS.md`: MVP = one-pager, flat checklist, auto-implement loop; production = staged spec → architecture → review → backlog → implement. This is `knowledge_asymmetry`: only the user knows if stakeholders, sign-off or a handoff are involved. Ask, never infer it from the project name.
+**State in plain text first** (one short message), and tell the user to reply if either is wrong:
+- **Name.** The target directory's basename, lowercased, `_`/spaces to `-`. Must match `^[a-z][a-z0-9-]*[a-z0-9]$`. If the basename doesn't fit, propose a fixed version and say why.
+- **Language.** Python (uv). It's the only one built. TypeScript is planned: if the user asks for it, say so and stop. Don't fake a TS scaffold by hand.
+
+**Then one `AskUserQuestion` call with these two questions** (each has 2+ options):
+1. **Kind.** `app` (CLI with an entry point), `lib` (importable package, `py.typed`), `agent` (Claude Agent SDK starter + `.env.example`).
+2. **Default track.** MVP mode or production track. Explain in one line each, from `PROCESS.md`: MVP = one-pager, flat checklist, auto-implement loop; production = staged spec → architecture → review → backlog → implement. This is `knowledge_asymmetry`: only the user knows if stakeholders, sign-off or a handoff are involved. Ask, never infer it from the project name.
+
+If `AskUserQuestion` errors anyway, ask the same questions as a plain numbered list and wait for the reply. Never refer to dialog controls ("Other below") that aren't on screen.
 
 Then, as plain conversation (free text), ask: **what is this project, and who is it for?** One or two sentences is enough. Step 4 uses it to fill in `CLAUDE.md`. If the user skips it, leave the placeholder; don't invent a description.
 

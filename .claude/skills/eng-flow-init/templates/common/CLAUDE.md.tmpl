@@ -1,0 +1,34 @@
+# __NAME__ — project conventions
+
+## Project context
+
+<!-- eng-flow-init:context -->
+_Not filled in yet. Say what this project is, who it's for, and anything a new contributor can't infer from the code._
+<!-- /eng-flow-init:context -->
+
+- Language: __LANG_LABEL__
+- Kind: __KIND__
+- Default eng-flow track: **__MODE_LABEL__** (see "Process" below)
+
+## Commands
+
+Run these before every commit. CI runs the same ones.
+
+- Install deps: `__SYNC_CMD__`
+- Test: `__TEST_CMD__`
+- Lint: `__LINT_CMD__`
+- Format: `__FORMAT_CMD__`
+- Type-check: `__TYPECHECK_CMD__`
+- Run: `__RUN_CMD__`
+
+## Code conventions
+
+__CONVENTIONS__
+
+## Process
+
+This repo follows the eng-flow process. The plugin is enabled for the project in `.claude/settings.json`; process state lives in `eng-flow/` (`specs/`, `backlog/`, `decisions.jsonl`) and is committed with the code.
+
+- Default track is __MODE_LABEL__. Start new work with __START_SKILL__.
+- Switching tracks is a judgment call (see eng-flow's PROCESS.md, "Graduation gate"). Ask before switching, don't do it silently.
+- Judgment calls that need stakeholder context the repo can't show, or that are costly to reverse, get raised with the user rather than decided silently.

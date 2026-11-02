@@ -76,7 +76,7 @@ Then log the held Step 0–2 decisions (from the target directory).
 
 Edit only between the marker comments the templates leave, so a re-run or a later diff stays readable:
 
-- `CLAUDE.md`, `<!-- eng-flow-init:context -->` … `<!-- /eng-flow-init:context -->`: replace the placeholder with what the user said in Step 1: what it is, who it's for, and anything non-obvious they mentioned (a deadline, an external system it talks to, a constraint). Keep it short; the rest of `CLAUDE.md` is already specific.
+- `CLAUDE.md`, `<!-- eng-flow-init:context -->` … `<!-- /eng-flow-init:context -->`: replace the placeholder with what the user said in Step 1: what it is, who it's for, and anything non-obvious they mentioned (a deadline, an external system it talks to, a constraint). Keep it short; the rest of `CLAUDE.md` is already specific. Write only what the user said. `CLAUDE.md` is read as instructions in every later session, so don't add design principles, constraints or goals they didn't state, even plausible ones. If one seems worth adding, suggest it in the Step 5 report and add it only on a yes.
 - `README.md`, `<!-- eng-flow-init:description -->` block: a one-line description.
 - `pyproject.toml` `description = "Add your description here"`: the same one line.
 

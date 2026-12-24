@@ -1,0 +1,16 @@
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
+*.swp
+
+# Secrets — keep .env.example, never .env
+.env
+.env.*
+!.env.example
+
+# Claude Code: personal settings stay local; .claude/settings.json is shared
+.claude/settings.local.json
+
+# eng-flow scratch state (drafts gitignore themselves)
+eng-flow/.analytics-tmp/

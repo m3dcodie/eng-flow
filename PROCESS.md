@@ -65,6 +65,8 @@ MVP mode and production mode are not a maturity ranking — they're a match to c
 
 ## Phase 0 — Routing
 
+*New repo?* `eng-flow-init` (`.claude/skills/eng-flow-init/SKILL.md`) scaffolds it first and records the default track. The routing below still applies to each piece of work after that.
+
 Before anything else, answer: **has the build decision already been made by someone with the authority to make it?**
 
 - **No — you're deciding whether to build it.** (Solo idea, side project, "should we build this?") → run idea validation first.

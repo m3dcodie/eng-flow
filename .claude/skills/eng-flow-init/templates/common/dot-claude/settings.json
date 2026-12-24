@@ -1,0 +1,13 @@
+{
+  "extraKnownMarketplaces": {
+    "m3dcodie-eng-flow": {
+      "source": {
+        "source": "github",
+        "repo": "m3dcodie/eng-flow"
+      }
+    }
+  },
+  "enabledPlugins": {
+    "eng-flow@m3dcodie-eng-flow": true
+  }
+}

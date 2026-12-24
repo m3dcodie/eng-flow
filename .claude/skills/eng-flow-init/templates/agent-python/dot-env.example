@@ -1,0 +1,4 @@
+# Copy to .env (gitignored) and fill in. Never commit the real key.
+ANTHROPIC_API_KEY=
+# Optional: override the model the agent uses.
+# __ENV_PREFIX___MODEL=claude-opus-5-5

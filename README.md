@@ -112,6 +112,26 @@ claude --plugin-dir /path/to/eng-flow
 Updating: `/plugin update` picks up new skill versions in every project that installed it — no
 per-project copy or re-scaffold step.
 
+## Starting a new project
+
+`/eng-flow-init` scaffolds a new repo that's ready for eng-flow from its first commit. It asks for
+a name, language, kind (`app`, `lib` or `agent`) and default track (MVP or production), then runs
+`.claude/skills/eng-flow-init/scripts/init.sh`, which sets up git on `main`, uv with ruff, pytest
+and pyright (strict), a GitHub Actions workflow, the `eng-flow/` state folder, and a project-level
+`.claude/settings.json` that offers this plugin to anyone who opens the repo. For `agent`, it adds a
+Claude Agent SDK starter and `.env.example`. Claude then fills in the project-specific part of
+`CLAUDE.md` and offers to hand off to `eng-flow-mvp` or `eng-flow-spec`. Python only for now;
+TypeScript is planned.
+
+The script works without Claude too:
+
+```bash
+bash .claude/skills/eng-flow-init/scripts/init.sh --name my-tool --lang python --kind app --mode mvp
+```
+
+It refuses a non-empty directory unless you pass `--force`, never overwrites existing files, and is
+safe to re-run. `gh repo create` runs only with `--github private|public`.
+
 ## Why this exists
 
 This isn't a reinvention of existing SDLC tooling — see `docs/DECISIONS.md` for what was deliberately reused from prior art (gstack, agent-skills, a personal project's own battle-tested skills) versus what's genuinely new here and why.
@@ -133,6 +153,7 @@ agents/                          # tool-restricted subagents the skills call by 
   eng-flow-qa-explorer.md           # Stage 7 — browser exploration, returns findings only
   eng-flow-mvp-item-builder.md      # MVP mode — one checklist item: implement, test, commit
 .claude/skills/
+  eng-flow-init/                 # bootstrap — scaffold a new repo (script + templates)
   eng-flow-mvp/                  # MVP mode — one-pager, checklist, auto-implement loop, ship
   eng-flow-browse/               # utility — general-purpose visual verification (Playwright MCP)
   eng-flow-spec/                 # Stage 1 — requirements

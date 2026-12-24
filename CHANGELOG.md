@@ -4,6 +4,8 @@ All notable changes to eng-flow are documented here. Format loosely follows [Kee
 
 ## [Unreleased]
 
+## [0.6.0] — 2026-12-25
+
 ### Added
 
 - `eng-flow-init`, a project bootstrap skill. It asks for name, language, kind (`app` / `lib` / `agent`) and default track (MVP / production). Then `scripts/init.sh` builds the scaffold: git on `main`, `.gitignore`, `.editorconfig`, README, `CLAUDE.md`, the `eng-flow/` folder (`specs/`, `backlog/`, `decisions.jsonl`, plus `project.json` recording how the project was set up), a GitHub Actions workflow, and a project-level `.claude/settings.json` that registers the marketplace and enables the plugin. Python only so far: `uv init`, then ruff, pytest and `pyright[nodejs]` (strict) as dev deps. `agent` adds a Claude Agent SDK starter (default model `claude-opus-5-5`, read-only tools) and `.env.example`. The script runs ruff, pyright and pytest on the result, then makes an initial commit. `gh repo create` runs only with `--github private|public`. It refuses a non-empty directory without `--force`, never overwrites files, and re-runs cleanly. The skill then fills the marked context section of `CLAUDE.md` and offers to hand off to `eng-flow-mvp` or `eng-flow-spec`. Templates that would act on this repo if stored under their real names (`.gitignore`, `.claude/`, `.github/`, `CLAUDE.md`) are kept as `dot-*` / `*.tmpl` and renamed on render. TypeScript is planned.
